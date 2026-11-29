@@ -1,9 +1,7 @@
->Put:
+*Put:*  
+*We use this method when a user wants to update something in their database. For such requests and responses, we use the PUT method.*  
 
-    we use this when w user wants to update somthing in their data base , for that type of request and response we use put method.
+*Delete:*  
+*We use this method when a user wants to delete something from their database. For this type of communication, we use the DELETE method.*  
 
->Delete:
-
-    we use this when user wants to delte something in thaeir data base for that type of communication we use delete method.
-
-For example programme check:https://github.com/deep-dharmani/Fast_Api_notes/blob/main/practice_projects/products_supply.py
+*For example, see the program: https://github.com/deep-dharmani/Fast_Api_notes/blob/main/practice_projects/products_supply.py*
