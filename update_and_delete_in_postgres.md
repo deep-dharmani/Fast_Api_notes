@@ -4,7 +4,7 @@
 
 2. *Define a function with name `update_table` in the parenthesis of that write `body:{That imported class from dtos},{speciallity for all rows}:{type of that speciallity},db=Depends({imported function from db.py})`*
 
-3. *Open controller.py and define a function with name as `update_stuedent` in the parenthesis of that write `body:{imported class from model.py},{speciallity for all rows}:{type of that speciallity},db:Session`*
+3. *Open controller.py and define a function with name as `update_table` in the parenthesis of that write `body:{imported class from model.py},{speciallity for all rows}:{type of that speciallity},db:Session`*
 
 4. *Inside that, make a variable with name `one_row` in that variable write`db.query({Imported class from model.py}).filter({Imported class from model.py}.{Specialty for all rows}:{type of that specialty}).first()`*
 
