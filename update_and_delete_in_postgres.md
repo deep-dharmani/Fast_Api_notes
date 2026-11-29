@@ -1,6 +1,6 @@
 ## update table 
 
-1. *First open `routers.py` make a post param using the variable of APIRouter and give endpoint as `update_table`.*
+1. *First open `routers.py` make a put param using the variable of APIRouter and give endpoint as `update_table/{{speciallity row name}}`.*
 
 2. *Define a function with name `update_table` in the parenthesis of that write `body:{That imported class from dtos},{speciallity for all rows}:{type of that speciallity},db=Depends({imported function from db.py})`*
 
@@ -16,4 +16,4 @@
 
 8. *And finally, return a dictionary with key `message` and value `f"updated successfully {one_row}"`.*
 
-9. *Now you can use that by using the endpoint as `/update_table`*.
+9. *Now you can use that by using the endpoint as `/update_table/{speciallity row value}`*.
