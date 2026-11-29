@@ -17,5 +17,3 @@
 8. *And finally, return a dictionary with key `message` and value `f"updated successfully {one_row}"`.*
 
 9. *Now you can use that by using the endpoint as `/update_table`*.
-
-10. Hello, how are you?
