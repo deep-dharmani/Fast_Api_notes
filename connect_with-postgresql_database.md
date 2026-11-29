@@ -1,99 +1,107 @@
 1. ## Installation of postgresql database
 
-    1. *First we have to install application locally so for that we have to go on this website: https://www.enterprisedb.com/downloads/postgres-postgresql-downloads download that according to your system and check install guidence for windows on:https://www.enterprisedb.com/docs/supported-open-source/postgresql/installing/windows/ .*
+    1. *First, install the application locally. Visit https://www.enterprisedb.com/downloads/postgres-postgresql-downloads and download the version appropriate for your system. Then refer to the Windows installation guide at https://www.enterprisedb.com/docs/supported-open-source/postgresql/installing/windows/.*
 
-    2. *Then in teminal firstly setup the fastapi system fot that project folder and then run that  command :*
-    >*command:*
+    2. *Then in terminal first set up the FastAPI system for that project folder and run the following command:*
+    > *command:*
 
-            pip install SQLALchemy
+            pip install SQLAlchemy
 
-    3. *After  that libraray for pydantic-settings helps us to load env variable in fastapi appliaction because env variables we configure for that we use this* 
-    >*command:*
+    3. *After that, the library **pydantic‑settings** helps us load environment variables in a FastAPI application because we configure environment variables for that.*
+    > *command:*
 
-       pip install pydantic_settings
+            pip install pydantic_settings
 
-2. ## Connecton with postgresql
+2. ## Connection with PostgreSQL
 
-    1. *open pgadmin windows in left bar open object explorer you seems server just tap on that again you seems a directory  right tap on that and you see properties in ending tap on that and in top, tap connection bar you see some details.*
+    1. *Open the pgAdmin window. In the left bar, open Object Explorer, select the server, then select the directory, and open its Properties. At the top, click the Connection tab to view the details.*
 
-    2. *read all details and in .env file of you project folder make a varibale named as db_connection and in that write that*
-    >*link:*
+    2. *Read all the details and, in the `.env` file of your project folder, create a variable named `db_connection` containing the following string:*
+    > *link:*
+        postgresql://{username}:{password}@{hostname}:{port}/{maintained_database}
+    Replace the placeholders in curly braces with your own values and remove the braces.
 
-        "postgresql://{username}:{password}@{hostname}:{port}/{maintancedatabase}"
-        write that requirement in link which are in brackets{} and write your own details at the place of that and remove brackets.
 
-    3. *Open settings.py in Utils folder of our source folder using that we load our db_connection with fastapi using following things.*
+    3. *Open `settings.py` in the `utils` folder of your source directory. Use it to load `db_connection` with FastAPI as follows:*
 
-        1. *write  **from pydantic_settings import Basesetting,SettingsConfigDict**.*
+        1. *Write **`from pydantic_settings import BaseSettings, SettingsConfigDict`**.*
 
-        2. *write  **from pathlib import path** and on next line write **BASE_Dir = Path(__file__).resolve().parents[2]***
+        2. *Write **`from pathlib import Path`** and on the next line write **`BASE_DIR = Path(__file__).resolve().parents[2]`**.*
 
-        3. *Make a class with name as settings give a parenthesis write  **BaseSettings**  in parenthesis.*
+        3. *Create a class named `Settings` that inherits from **`BaseSettings`**.*
 
-        4. *Inside that class create a variable with name model_config and in that variable write    **SettingsConfigDict**  and in parenthesis write **env_file= BASE_Dir/".env",extra="ignore**.*
+        4. *Inside that class, create a variable `model_config` and assign **`SettingsConfigDict(env_file=BASE_DIR / ".env", extra="ignore")`** to it.*
 
-        5. *Also write **db_connection:str** in that class and outside of class write **final_setting = settings()**.*
+        5. *Also declare **`db_connection: str`** in the class, and outside the class write **`final_setting = Settings()`**.*
+    4. *Now configure the database using SQLAlchemy. Open `db.py` and perform the following steps:*
 
-    4. *Now next we have to do configuration of db we do using sqlalchemy so for that open db.py file and in that we do following things:*
+        1. *Write **`from sqlalchemy import create_engine`** and on the next line write **`from sqlalchemy.orm import sessionmaker, declarative_base`**.*
 
-        1. *Write **from sqlalchemy import create_engine** and on next line write **from sqlalchemy.orm import sessionmaker,declarative_base*** .
+        2. *Write **`from {source_file_name}.utils.settings import Settings`**.*
 
-        2. *Write that **from {source file name}.utils.settings import  settings**.*
+        3. *Create a variable `base` and assign **`declarative_base()`** to it. Then create a variable `engine` and assign **`create_engine(url=db_connection)`** to it.*
 
-        3.*Create a variable with name base and in that write **declarative_base()** and create another variable with name engine in that write **create_engine(url=db_connection)**.*
+        4. *Create a variable `local_session` and assign **`sessionmaker(bind=engine)`** to it.*
 
-        4. *Create another variable with name local_session on next line in that write **sessionmaker(bind=engine)**.*
+        5. *Define a function `get_db` that provides a session when needed.*
 
-        5. *Now we have to define a function with name get_db that provides us session when we need.*
+        6. *Inside that function, create a variable `session` and assign **`local_session()`** to it.*
 
-        6. *Inside that function create a variable with name session write **local_session()***
+        7. *Using `try`/`finally` indentation, write **`yield session`** in the `try` block and **`session.close()`** in the `finally` block.*
 
-        7. *Using try and finally identation write **yield session** in try and in finally write **session.close()***
+    5. *Connect `base` and `engine` with `main.py` as follows:*
 
-    5. *Now we have to connect these base and engine with our main.py so for that we do following things in our main.py.*
+        1. *First write **`from fastapi import FastAPI, Depends`** and create a variable **`FastAPI()`** with the argument `title=` set to your desired FastAPI application name.*
 
-        1. *Firstly write **from fastapi import FastApi,Depends** and create a variable in that write **FastApi()** and in parenthesis write *title=* that your fastapi application name you want.*
+        2. *At the top, write **`from {source_folder}.utils.db import base, engine`**.*
 
-        2. *On top write **from {source_folder}.utils.db import base,engine**.*
+        3. *Then write **`base.metadata.create_all(engine)`**.*
 
-        3. *Now write **base.metadata.create_all(engine)**.*
+    6. *Now work in the features folder. Open `model.py` of the feature folder:*
 
-    6. *now we do some things in feautures foder Now open model.py of feuture folder.*
+        1. *Write **`from sqlalchemy import Column, String, Integer, Boolean`**.*
 
-        1. *write **from sqlalchemy import Coloumn,String,Integer,Boolean**.*
+        2. *On the next line write **`from {source_file}.utils.db import base`** because `base` connects the model (or main table) to the actual database.*
 
-        2. *one more important thing we write on next line is **from {source file}.utils.db import base** because that base is responsible to connect our model or our main table to actual data base.*
+        3. *Create a class named after your feature that inherits from `base`.*
 
-        3. *Now make a class and give name according to your feauture and in parenthesis write base.*
+        4. *Inside the class, define the dunder variable `__tablename__` with the name you want for the table (enclosed in double quotes).*
 
-        4. *In class create a variable with name dunder **tablename**  in that write that your data name as you want in double code.*
+        5. *Define the columns for the table using the form `{column_name} = Column(Integer/String/Boolean)`.*
 
-        5. *In class also write those coloumns for our that table so write all these in that form :{coloumn name}=Coloumn({Integer/String/Boolean}).*
- 
-    7. *Now we cretae seprate routes so we have to open router.py file and do following things:*
+    7. *Create separate routes by opening `router.py` and performing the following steps:*
 
-        1. *firstly we have to import Api router from fastapi in that form :**from fastapi import APIRouter**.*
-        
-        2. *Create a variable with name routes and assign **APIRouter(prefix="/{your feature name}")** .*
+        1. *Import the API router from FastAPI: **`from fastapi import APIRouter`**.*
 
-        3. *Now open main.py file and we connect that our router with main code so for that first we have to write **from src.{feuture file name}.router import {variable where APIRouter is stored }** and also write **{variable where we stored FastApi()}.include_router({that imported variable from router file})***
+        2. *Create a variable `routes` and assign **`APIRouter(prefix="/{your_feature_name}")`** to it.*
 
-    8. *Now open dtos.py where we have to write all requirement for our request body using pydantic so for that*
+        3. *Open `main.py` and connect the router to the main application. First write **`from src.{feature_file_name}.router import {router_variable}`**, then write **`{fastapi_variable}.include_router({router_variable})`**.*
 
-        1. *write **from pydantic import BaseModel***
+    8. *Open `dtos.py` to define the request body schema using Pydantic:*
 
-        2. *Make a class in parethesis write BaseModel*
+        1. *Write **`from pydantic import BaseModel`**.*
 
-        3. *Inside that class write that your all requirement with their datatype and you can set default value and that requirement body should be told as schema body.*
-    
-    9. *Now we have to connect that schema with our router beacuse that data body should be recieved by our router.*
+        2. *Create a class that inherits from `BaseModel`.*
 
-        1. *In router file import class of request body which is in dtos file and also import get_db from db.py file of Utils folder* 
+        3. *Inside that class, list all required fields with their data types, optionally setting default values. This class defines the request body schema.*
 
-        2. *Make a post param using that variable of APIRouter and in parenthesis of function that post param write**body:{that imported class from dtos.py file},db=Depends(get_db)***
+    9. *Connect the schema with the router so that the request body is received correctly:*
 
-        3. *Now open controller.py import that schema class body of dtos.py file,also import that class of model.py file ,write **from sqlalchemy.orm import Session** and create a function in parenthesis of that function write**body:{imported schema class from dtos},db:Session**,make a variable with name as data another with new_table , in data variable write**body.model_dump()** ,in new_table write **{imported class from model.py}({name of that coloumn where you store first thing}=data["{that name by you stored that coloumn thing in schema class of dtos.py}"]) and write those all couloumns which you want in that parenthesis** and now outside of new_table on second line write **db.add(new_table)** , write **db.commit()** and in last write **db.refresh(new_table)***
+        1. *In the router file, import the request‑body class from `dtos.py` and also import `get_db` from `db.py` in the utils folder.*
 
-        4. *Finally you have to go on your main.py file and just run that using uvicorn and give your request things.*
+        2. *Create a POST endpoint using the `APIRouter` variable. In the function signature, write **`body: {ImportedDTOClass}, db: Depends(get_db)`**.*
 
-        5. *open pgadmin and click on server,click on database and click on that maintance data name which you give in the ending of path of url,click on schemas and you can see that table name which you give just right click on that it shows view/edit click on that and click all rows rows you see that your given cloumn means it saves your that information which is given using your api.*
+    10. *Open `controller.py`. Import the schema class from `dtos.py`, the model class from `model.py`, and **`from sqlalchemy.orm import Session`**. Define a function with the signature **`def create_item(body: {ImportedDTOClass}, db: Session):`**. Inside the function:*
+
+        1. *Create a variable `data = body.model_dump()`.*
+
+        2. *Create a variable `new_table = {ModelClass}({column_name}=data["{field_name}"], ...)`*, including all columns you want to set.
+
+        3. *Add the new record: `db.add(new_table)`.*
+
+        4. *Commit the transaction: `db.commit()`.*
+
+        5. *Refresh the instance: `db.refresh(new_table)`.*
+    11. *Finally, run the application with Uvicorn from `main.py` and send your requests.*
+
+    12. *In pgAdmin, click on the server, then the database, and select the maintenance database you specified in the URL. Open **Schemas**, locate the table you created, right‑click to view/edit, and select **View/Edit Data → All Rows**. You will see the columns you inserted, confirming that the API stored the information correctly.*
