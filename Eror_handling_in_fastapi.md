@@ -8,12 +8,12 @@
   raise HTTPException(status_code=..., detail="...")
   ```
 
-- For unexpected errors that we cannot anticipate, use a `try`/`except` block.  
-  In the `except` block, raise an `HTTPException` with an appropriate status code and detail.
+- *For unexpected errors that we cannot anticipate, use a `try`/`except` block.  
+  In the `except` block, raise an `HTTPException` with an appropriate status code and detail.*
 
 **Conclusion**
 
-- FastAPI offers three methods for error handling:  
-  1. Pydantic validation  
-  2. `HTTPException`  
-  3. `try`/`except` blocks.
+- *FastAPI offers three methods for error handling*:  
+  1. *Pydantic validation* 
+  2. *`HTTPException`*  
+  3. *`try`/`except` blocks.*
