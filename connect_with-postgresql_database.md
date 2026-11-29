@@ -18,7 +18,7 @@
 
     2. *Read all the details and, in the `.env` file of your project folder, create a variable named `db_connection` containing the following string:*
     > *link:*
-        postgresql://{username}:{password}@{hostname}:{port}/{maintained_database}
+        `postgresql://{username}:{password}@{hostname}:{port}/{maintained_database}`
     Replace the placeholders in curly braces with your own values and remove the braces.
 
 
