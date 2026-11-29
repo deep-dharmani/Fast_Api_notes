@@ -1,9 +1,8 @@
->                         Difference between get and post 
+-*Difference between GET and POST*  
+*GET:*  
+1. *The request is specified in the URL, typically as the page name. When executed, it returns a response directly because it is a simple path.*  
+2. *It does not transmit sensitive data and is suitable for small amounts of data.*  
 
-> get :
-1. in url we have to write simple request name means page name when we excute then it directly give response means it is a path.
-2. Not takes sensetive data and we can use it for smaller data.
-
-> post: 
-1. Customer send that in request body means when we excecute then it will not directly give response body first it take some thing in request body and then it gives response of that request body.
-2. always takes sensesetive data and we prefer it for longer data always.
+*POST:*  
+1. *The client sends data in the request body. When executed, the server first processes the request body before returning a response.*  
+2. *It always transmits sensitive data and is preferred for larger amounts of data.*
