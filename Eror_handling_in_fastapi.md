@@ -1,10 +1,19 @@
->HTTP Exception:
+**HTTP Exception**
 
-Using http exception we can easily handels erors in fastapi, so for that we have to just when we are import FastAPI comma HTTPException and in that decorater function we have to raise before return just have to write raise HTTPException and inside parenthesis write statuscode=that status code of eror comma detail=that line which we want to give at place of eror.
+- *By using `HTTPException` we can easily handle errors in FastAPI.*  
+    1. *Import `FastAPI` and `HTTPException`.*  
+    2. *In a route function, raise the exception before returning, e.g.:*
 
-If it gives eror which are unexcepted means we are unaware from that eror then we have to use try and except but in except block we have to raise HTTPException at the place of Exception. 
+  ```python
+  raise HTTPException(status_code=..., detail="...")
+  ```
 
--Conclusion:
+- For unexpected errors that we cannot anticipate, use a `try`/`except` block.  
+  In the `except` block, raise an `HTTPException` with an appropriate status code and detail.
 
-    - So we can do  three things in fastapi for eror handling first one is pydantic second is HTTPException and third is Try and Except. 
- 
+**Conclusion**
+
+- FastAPI offers three methods for error handling:  
+  1. Pydantic validation  
+  2. `HTTPException`  
+  3. `try`/`except` blocks.
