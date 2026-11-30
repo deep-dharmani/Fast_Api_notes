@@ -87,9 +87,9 @@
 
     9. *Connect the schema with the router so that the request body is received correctly:*
 
-        1. *In the router file, import the request‑body class from `dtos.py` and also import `get_db` from `db.py` in the utils folder.*
+        1. *In the router file, import the request‑body class from `dtos.py`,also import `get_db` from `db.py` and `from sqlalchemy.orm import Session`*
 
-        2. *Create a POST endpoint using the `APIRouter` variable. In the function signature, write **`body: {ImportedDTOClass}, db: Depends(get_db)`**.*
+        2. *Create a POST endpoint using the `APIRouter` variable. In the function signature, write **`body: {ImportedDTOClass}, db:Session = Depends(get_db)`**.*
 
     10. *Open `controller.py`. Import the schema class from `dtos.py`, the model class from `model.py`, and **`from sqlalchemy.orm import Session`**. Define a function with the signature **`def create_item(body: {ImportedDTOClass}, db: Session):`**. Inside the function:*
 
