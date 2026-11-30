@@ -8,7 +8,7 @@
   raise HTTPException(status_code=..., detail="...")
   ```
 
-- *For unexpected errors that we cannot anticipate, use a `try`/`except` block.  
+- *For unexpected errors  , use a `try`/`except` block.  
   In the `except` block, raise an `HTTPException` with an appropriate status code and detail.*
 
 **Conclusion**

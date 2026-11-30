@@ -37,7 +37,7 @@
 
         1. *Write **`from sqlalchemy import create_engine`** and on the next line write **`from sqlalchemy.orm import sessionmaker, declarative_base`**.*
 
-        2. *Write **`from {source_file_name}.utils.settings import Settings`**.*
+        2. *Write **`from {source_file_name}.utils.settings import final_setting`**.*
 
         3. *Create a variable `base` and assign **`declarative_base()`** to it. Then create a variable `engine` and assign **`create_engine(url=db_connection)`** to it.*
 
