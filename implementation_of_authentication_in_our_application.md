@@ -1,0 +1,32 @@
+## Authentication in fastapi
+
+- *Whenever we need to perform authentication, we must first create the user's account, which means user registration, so we need to follow these steps:*
+
+    1. *Create another feature folder named as `Users` for user registration in our web/app, and include the same files you created for other feature folders.*
+
+    2. *So, first we need to open models.py in our registration feature folder, and in it, first `from sqlalchemy import column,{those types name which you want for  your for that coloumns of registration with using commas between them}`*
+
+    3. *Now we need to import the base from the utils folder's db.py file, so we should write `from {source folder}.utils.db import base`.*
+
+    4. *Now we need to create a class named `usermodel` in the same way as the one previously defined in models.py of a feature folder. Use the imported base, assign __tablename__ similarly, and list all column names and their types that we want to store in the table in the same manner.*
+
+    5. *Now we need to open dtos.py and import the Base model from pydantic, like this: `from pydantic import Basemodel` and here we need to create a class named `userSchema` using BaseModel, and in parentheses list all the requirements with their types, which we want to collect from the user for registration.*
+
+    6. *Now we need to open the controllers.py file and import the userSchema there, like this: `from {source folder}.Users.dtos import userSchema`*
+
+    7. *We also need to import `Session`, so write `from sqlalchemy.orm  import Session`, and create a function named `register` with parameters `body: userSchema, db: Session`, Inside the function, we can currently return a message: `return {"msg":"Succesfully registered"}`.*
+
+    8. *Now we need to create a router. Open `router.py` and import the following:*  
+        - *`from fastapi import APIRouter, Depends, status`*  
+        - *`from sqlalchemy.orm import Session`*  
+        - *`from SRC.Users.dtos import userSchema`*  
+        - *`from SRC.utils.db import get_db`*  
+        - *`from SRC.Users import controller`*
+
+    9. *Create a variable named `user_routes` and assign it `APIRouter(prefix="/user")`. Make a route decorater using the `user_routes` variable for a POST method; in the parentheses, give the endpoint the name `/register_user` and set the response status code to `HTTP_201_CREATED`.*
+
+    10. *Define a function for that decorator route, and in the parentheses write `body:userSchema,db:Session=Depends(get_db)`. The function should return `return controller.register(body,db)`*
+
+    11. *Now open main.py and import the user_routes using `from {source folder}.users.router import user_routes`, and also add `{that variable FastAPI}.include_router(user_routes)`.*
+
+    12. *Now we can test that API and let users use the endpoint `/user/register_user`.*
