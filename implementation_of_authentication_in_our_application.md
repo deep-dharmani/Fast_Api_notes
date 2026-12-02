@@ -19,9 +19,9 @@
     8. *Now we need to create a router. Open `router.py` and import the following:*  
         - *`from fastapi import APIRouter, Depends, status`*  
         - *`from sqlalchemy.orm import Session`*  
-        - *`from SRC.Users.dtos import userSchema`*  
-        - *`from SRC.utils.db import get_db`*  
-        - *`from SRC.Users import controller`*
+        - *`from {source folder}.Users.dtos import userSchema`*  
+        - *`from {source folder}.utils.db import get_db`*  
+        - *`from {source folder}.Users import controller`*
 
     9. *Create a variable named `user_routes` and assign it `APIRouter(prefix="/user")`. Make a route decorater using the `user_routes` variable for a POST method; in the parentheses, give the endpoint the name `/register_user` and set the response status code to `HTTP_201_CREATED`.*
 
@@ -30,3 +30,26 @@
     11. *Now open main.py and import the user_routes using `from {source folder}.users.router import user_routes`, and also add `{that variable FastAPI}.include_router(user_routes)`.*
 
     12. *Now we can test that API and let users use the endpoint `/user/register_user`.*
+
+- *So far we have only created the userSchema, but now we will actually store users in our PostgreSQL database.*
+
+    1. *First, we will add some features to user registration. We need to check whether the username entered by a user already exists in the database. We also need to verify if the email provided by the user already exists for another user; if it does, we will display the user's previous accounts.*
+
+    2. *First, import the user model using `from {source folder}.Users.models import usermodel` and also import HTTPException with `from fastapi import HTTPException` in controller.py.*
+
+    3.  *In the `register` function, before the return line, create a variable named `is_user` and assign it  `db.query(usermodel).filter(usermodel.{column name for taking username in usermodel} == body.{column name for taking username in userSchema}).first()`; and add an if condition using `is_user` that, inside it, raises `HTTPException(400, "Unavailable username")`.*
+
+    4. *In that previous approach, we can also validate the email by using the email address in place of the username.*
+
+    6. *Now, the password received in the body should be converted to a hashed form, which is an encrypted, unreadable string.
+
+    7. *So, firstly, we have to import a library for password hashing using*
+    >command:
+
+        pip install 'pwdlib[argon2]'
+
+    8. *Now, in the lines above the `register` function, first import `PasswordHash` from `pwdlib` so that you write `from pwdlib import PasswordHash` and create a variable named `password_hash` assigned to `PasswordHash.recommended()`. Then define a function named `get_hash_password` that takes a parameter `password` and returns `password_hash.hash(password)`.*
+
+    9. *Okay, now we need to add some code to the `register` function before the return statement. First, create a variable named `hash_password` and assign it `get_hash_password(body.password)`. Next, create a variable named `new_user` and assign it `usermodel(password=hash_password, {other fields in usermodel from model.py except password: use their names}=body.{corresponding field name})` for each remaining field in `usermodel`.*
+
+    10. *After this, in the register function, add `db.add(new_user)`On the next line, add `db.commit(new_user)`.On the third line, add `db.refresh(new_user)`,Remove the previous return statement and replace it with `new_user`.*
