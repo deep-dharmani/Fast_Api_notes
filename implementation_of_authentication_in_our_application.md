@@ -58,4 +58,23 @@
 
 - *So far we have been creating new accounts, but how will we add the login feature?*
 
-    1. 
+    1. *To create a simple endpoint, first define a class in `dtos.py`.*
+    - *The class should be named `loginSchema` and inherit from `BaseModel`.*  
+    - *Add the field `username: str` as the first attribute.*  
+    - *Add the field `password: str` as the second attribute.*
+
+    2. *Now in controllers.py, import that class beside the previously imported class from dtos.py using a comma.*
+
+    3. *Then, in controllers.py, define a function named `login_user` that takes parameters `body: loginSchema, db: Session` Inside the function, return `Successfully_login`.*
+
+    4. *Now open router.py and import loginSchema, alongside the previously imported userschema, separated by a comma. Create a POST route for login, give endpoint as the `/login` with status_code `HTTP_200_Ok`. The  function of route should accept a body parameter as loginSchema and a db parameter as `Session=Depends(get_db)` in parenthesis.*
+
+    5. *Inside that function, finally return `controller.login_user(body, db)`. Now you can check that API by providing a username and password; if it does not give an internal server error, then your router is working correctly.*
+
+    6. *Now we need to work on this. If the user has entered a username and password, we first need to check whether an account a exists for that username. If it exists, we must verify whether the password is correct or wrong. If both are correct, we will generate a token for that username's account.*
+
+    7. *First, open the `.env` file and, below the `DB_connection`, on the first line write `SECRET_KEY = "09d25e094faa6ca2556c818166b7a9563b93f7099f6f0f4caa6cf63b88e8d3e7"`, on the second line write `ALGORITHM = "HS256"`, and on the third line write `EXP_TIME=30`.*
+
+    8. *Now, in the settings.py file, add the three variables defined in the .env file, along with their types, to the BaseSettings class that uses DB_connection, adding them line by line.*
+
+    
