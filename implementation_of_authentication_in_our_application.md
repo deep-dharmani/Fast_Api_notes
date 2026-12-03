@@ -91,10 +91,14 @@
         raise HTTPException(401,"Invalid user")
     ```
     
-    12. now for pasword varification we have to write some code that verify and password entered by user and hashed password of that user is same or not so first make another if condition that raises eror line if password is incorrect so codition:
+    12. *Now for password verification, we need to write code that checks whether the password entered by the user matches the stored hashed password.add an if condition that raises an error when the password is incorrect:*  
     ```python
-    if not verify_password(body.password,user.hash_password):
-        raise HTTPException(401,f"Incorrect password for {body.username}")
+    if not verify_password(body.password, user.hash_password):
+        raise HTTPException(401, f"Incorrect password for {body.username}")
     ```
 
-    13. 
+    13. *Now we need to create a variable named `exp_time` and assign `datetime.now()+timedelta(seconds=final_setting.EXP_TIME)`, and another variable named `token` and assign `jwt.encode({"_id":user.id,"exp":exp_time},final_setting.SECRET_KEY,final_setting.ALGORITHM)`.*
+
+    14. *Finally, you can `return {"token":token}` using this in the request schema body; when you provide the correct username and password, it returns that token. That's how we create a token for an account.*
+
+    
