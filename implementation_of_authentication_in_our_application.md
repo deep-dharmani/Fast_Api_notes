@@ -53,3 +53,9 @@
     9. *Okay, now we need to add some code to the `register` function before the return statement. First, create a variable named `hash_password` and assign it `get_hash_password(body.password)`. Next, create a variable named `new_user` and assign it `usermodel(password=hash_password, {other fields in usermodel from model.py except password: use their names}=body.{corresponding field name})` for each remaining field in `usermodel`.*
 
     10. *After this, in the register function, add `db.add(new_user)`On the next line, add `db.commit(new_user)`.On the third line, add `db.refresh(new_user)`,Remove the previous return statement and replace it with `new_user`.*
+
+    11. *Now you can provide your requirement in the API request body, and it will be checked in the pgAdmin database table.*
+
+- *So far we have been creating new accounts, but how will we add the login feature?*
+
+    1. 
