@@ -59,9 +59,9 @@
 - *So far we have been creating new accounts, but how will we add the login feature?*
 
     1. *To create a simple endpoint, first define a class in `dtos.py`.*
-    - *The class should be named `loginSchema` and inherit from `BaseModel`.*  
-    - *Add the field `username: str` as the first attribute.*  
-    - *Add the field `password: str` as the second attribute.*
+        - *The class should be named `loginSchema` and inherit from `BaseModel`.*  
+        - *Add the field `username: str` as the first attribute.*  
+        - *Add the field `password: str` as the second attribute.*
 
     2. *Now in controllers.py, import that class beside the previously imported class from dtos.py using a comma.*
 
@@ -77,4 +77,24 @@
 
     8. *Now, in the settings.py file, add the three variables defined in the .env file, along with their types, to the BaseSettings class that uses DB_connection, adding them line by line.*
 
+    9. *And now we need to open controllers.py; in it import these things line by line: first `import jwt`, then `from SRC.utils.settings import final_setting`, and `from datetime import datetime, timedelta`.*
+
+    10. *So now we just need to place another function below the `get_hash_password` function, add another function:*
+        ```python
+        def verify_password(plain_password, hashed_password):
+            return password_hash.verify(plain_password, hashed_password)
+        ```
     
+    11. *Okay, now inside the `login_user` function, create a variable named `user` and assign it `db.query(usermodel).filter(usermodel.username == body.username).first()`. Then add an if condition that checks whether the entered username is correct:*
+    ```python
+    if not user:
+        raise HTTPException(401,"Invalid user")
+    ```
+    
+    12. now for pasword varification we have to write some code that verify and password entered by user and hashed password of that user is same or not so first make another if condition that raises eror line if password is incorrect so codition:
+    ```python
+    if not verify_password(body.password,user.hash_password):
+        raise HTTPException(401,f"Incorrect password for {body.username}")
+    ```
+
+    13. 
