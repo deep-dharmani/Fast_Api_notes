@@ -101,4 +101,58 @@
 
     14. *Finally, you can `return {"token":token}` using this in the request schema body; when you provide the correct username and password, it returns that token. That's how we create a token for an account.*
 
-    
+- *So far we have only been creating the token, but now we will authenticate it.*
+
+    1. *First of all, we need to create a simple router for authentication.* 
+        - *To build the router, follow a few important steps:* 
+            - *When creating the route, use the `GET` HTTP method and set the endpoint to `/is_auth`.*
+            - *The response status code should be `HTTP_200_OK`.*
+            - *Additionally, import `APIRouter`, `Depends`, and `status` from FastAPI with `from fastapi import APIRouter,Depends,status`, and import `Request` along with it.* 
+            - *In the route function, the parameters should be `request:Request,db:Session=Depends(get_db)`.*
+
+    2. *We need to create a controller.* 
+        - *In its controllers, you must create the controller with the following steps:* 
+            - *Include `from fastapi HTTPException` and add `Request` separated by a comma.* 
+            - *Name the function `authenticate`.* 
+            - *For parameters, use `request:Request, db:Session`.* 
+            - *Inside it, for now, return only `Done`. *
+
+    3. *Now we validate whether the given token is valid and whether it has expired. For that, we perform the following steps in `controllers.py`.*  
+        1. *Import `InvalidTokenError` from the `jwt` module:*  
+            ```python  
+            from jwt import InvalidTokenError  
+            ```  
+        2. In Postman, set the request header key to `authorization` and the value to the received token.
+
+        3. In the `authenticate` function, remove the previous return statement and add a try‑except block.*  
+            - *Inside the `try` block*:  
+                - *Create a variable `key` and assign it the string `"authorization"`.*  
+                - *Retrieve the token with `request.headers.get(key)` and store it in a variable `token`.*  
+                - *If `token` is missing, raise an HTTP 401 exception:*  
+                    ```python 
+                    if not token:  
+                        raise HTTPException(401, detail=f"No token passed with key: {key}")  
+                    ```  
+                - *Extract the token string:*  
+                    ```python  
+                    token = token.split(" ")[-1]  
+                    ```  
+                - *Decode the token:*  
+                    ```python  
+                    data = jwt.decode(token, final_setting.SECRET_KEY, final_setting.ALGORITHM)*  
+                    ```  
+                - *Obtain the user ID:*  
+                    ```python  
+                    user_id = data.get("_id") 
+                    ```  
+                - *Query the user from the database:*  
+                    ```python  
+                    user = db.query(usermodel).filter(usermodel.id == user_id).first()  
+                    ```  
+                - Return the user object.  
+                
+            - In the `except` block, catch `InvalidTokenError` and raise an HTTP 401 exception:*  
+                ```python  
+                except InvalidTokenError:  
+                    raise HTTPException(401, detail="Invalid token or token has expired")*  
+                ```
