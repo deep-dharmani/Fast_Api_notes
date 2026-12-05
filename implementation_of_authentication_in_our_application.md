@@ -156,3 +156,20 @@
                 except InvalidTokenError:  
                     raise HTTPException(401, detail="Invalid token or token has expired")*  
                 ```
+    
+- *So far we have only been creating routes, but now we will see how to create protected routes. If a user has not logged in or authenticated, they cannot update, delete, or create via any route.*
+
+    1. *First, open the helpers.py in utils folder and import the following items:*
+        - `from fastapi import Request,HTTPException,Depends`
+        - `from sqlalchemy.orm import Session`
+        - `from jwt.exceptions import InvalidTokenError`
+        - `import jwt`
+        - `from SRC.Users.models import usermodel`
+        - `from SRC.utils.settings import final_setting`
+        - `from SRC.utils.db import get_db`
+    
+    2. *Authentication for Feature Routes*
+        - *We had created the authentication controller for the users feature in controllers.py; copy it from there and paste it into helpers.py.*
+        - *In the routers.py file of any feature that requires authentication, import the following: `from SRC.Users.models import usermodel` and `from SRC.utils.helpers import authenticate`.*
+        - *Add the dependency to each route function’s parameters by appending a comma and then `user: usermodel = Depends(authenticate)`.*
+        - *After these changes, any delete, update, or create endpoint that includes this line will require a valid authenticated token and will not operate without it.*
