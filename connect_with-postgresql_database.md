@@ -95,7 +95,7 @@
 
         1. *Create a variable `data = body.model_dump()`.*
 
-        2. *Create a variable `new_table = {ModelClass}({column_name}=data["{field_name}"], ...)`*, including all columns you want to set.
+        2. *Create a variable `new_table = {ModelClass}({column_name}=data["{field_name}"], ...)`, including all columns you want to set.*
 
         3. *Add the new record: `db.add(new_table)`.*
 
