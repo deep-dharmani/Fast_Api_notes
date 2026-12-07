@@ -42,3 +42,13 @@ alembic revision --autogenerate -m "Add user_id to user_tasks"
     - *Then open `dtos.py` of the feature folder. In the class that inherits from Pydantic's `BaseModel`, add the field `user_id:int|None = 0`.*  
 
     - *Now, when you pass a token in the header and provide the request body, the data will be stored with the user's ID. If no token is provided, the `user_id` will be null.*
+
+    - *However, there is another problem: if any user passes a token, they receive all data rows.We need to implement a solution so that users can only view their own data.We will verify the user ID from the token and return only the data stored with that token, i.e., rows where the user_id column matches the user's ID.*
+
+    - *Open router.py and locate the route that has the endpoint `/all_rows`. In the function, add another parameter using a comma: `user: usermodel = Depends(authenticate)`.*
+
+    - *Then open controllers.py. There is a controller for that route; in the parameters of that controller, add `user: usermodel`.* 
+
+    - *Inside that controller there is a variable that stores `db.quarry(Table_model).all()`. Convert that to `db.quarry(Table_model).filter(Table_model.user_id==user.id)`.*
+
+    - ab hum ek or cheez add 
