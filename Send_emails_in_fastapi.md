@@ -56,8 +56,16 @@ from SRC.utils.mail import simple_send
 ```py
 res = await simple_send([user.email])
 ```
--    - Step 7: Print the response to check whether the email function executed successfully:
+-   - Step 7: Print the response to check whether the email function executed successfully:
 ```py
 print(res)
 ```
--    - That's it! You have successfully added the email functionality to your route.
+-   - That's it! You have successfully added the email functionality to your route.
+
+- *Now we add a feature so that our tasks run in the backend. The email‑sending operation should execute in the background, and the backend should immediately send a message to the frontend.*  
+    - *To implement this, open `router.py` in the user‑feature folder.*  
+    - *In the import line from `fastapi`, add `BackgroundTasks` using a comma.*  
+    - *In the route function, add a parameter `bg_tasks:BackgroundTasks` (separated by a comma) and include it in the return statement.*  
+    - *In the controller module, also import `BackgroundTasks`.*  
+    - *Add the same parameter `bg_tasks:BackgroundTasks` to the controller function.*  
+    - *Remove the previous `res` variable and replace its code with the line `bg_tasks.add_task(simple_send, [{the email address where you want to send the email}])`.*
