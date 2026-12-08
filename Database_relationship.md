@@ -51,4 +51,4 @@ alembic revision --autogenerate -m "Add user_id to user_tasks"
 
     - *Inside that controller there is a variable that stores `db.quarry(Table_model).all()`. Convert that to `db.quarry(Table_model).filter(Table_model.user_id==user.id)`.*
 
-    - ab hum ek or cheez add 
+    - *Now you can make your own modifications inside your routes as you like.*
