@@ -21,7 +21,7 @@
 * *`helpers.py`: Contains helper functions.*
 * *`setting.py`: Provides the required configuration for the database connection.*
 
-10. Create additional folders for each feature of the project. Each feature folder should contain the same set of files: *
+10. *Create additional folders for each feature of the project. Each feature folder should contain the same set of files:*
 * *`models.py`: Defines the database tables.*
 * *`router.py`: Declares all routes using decorators; all endpoints are defined here.*
 * *`dtos.py`: Defines Data Transfer Objects, specifying the request body requirements for the feature.*
