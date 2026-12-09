@@ -17,7 +17,7 @@
 8. *In the `utils` folder, create the following files, which support other feature folders:*
 * *`__init__.py`: It marks the directory as a module or package.*
 * *`db.py`: Configures the database connection.*
-* `constant.py`: Defines values that are constant and should not be changed.*
+* *`constant.py`: Defines values that are constant and should not be changed.*
 * *`helpers.py`: Contains helper functions.*
 * *`setting.py`: Provides the required configuration for the database connection.*
 
