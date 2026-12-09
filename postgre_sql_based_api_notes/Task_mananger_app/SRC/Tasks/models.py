@@ -1,5 +1,5 @@
 from sqlalchemy import Column,Integer,String,Boolean,ForeignKey,Enum
-from SRC.utils.db import base
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.utils.db import base
 
 class Table_model(base):
     __tablename__="user_tasks"

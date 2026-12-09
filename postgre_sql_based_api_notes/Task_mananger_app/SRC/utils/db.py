@@ -1,6 +1,6 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker,declarative_base
-from SRC.utils.settings import final_setting
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.utils.settings import final_setting
 base=declarative_base()
 enginue=create_engine(url=final_setting.DB_connection)
 sesion=sessionmaker(bind=enginue)

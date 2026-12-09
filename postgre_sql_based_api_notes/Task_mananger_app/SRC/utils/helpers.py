@@ -2,9 +2,9 @@ from fastapi import Request,HTTPException,Depends
 from sqlalchemy.orm import Session
 from jwt.exceptions import InvalidTokenError
 import jwt
-from SRC.Users.models import usermodel
-from SRC.utils.settings import final_setting
-from SRC.utils.db import get_db
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.Users.models import usermodel
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.utils.settings import final_setting
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.utils.db import get_db
 def authenticate(request:Request,db:Session=Depends(get_db)):
     try:
         key="authentication"

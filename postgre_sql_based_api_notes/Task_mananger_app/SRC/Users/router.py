@@ -1,8 +1,9 @@
 from fastapi import APIRouter,Depends,status,Request,BackgroundTasks
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.Users import controllers
 from sqlalchemy.orm import Session
-from SRC.Users.dtos import userschema,loginschema
-from SRC.utils.db import get_db
-from SRC.Users import controllers,dtos
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.Users.dtos import userschema,loginschema
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.utils.db import get_db
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.Users import dtos
 
 user_routes=APIRouter(prefix="/user")
 

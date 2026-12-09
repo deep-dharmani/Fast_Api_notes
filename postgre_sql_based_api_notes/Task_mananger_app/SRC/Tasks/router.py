@@ -1,10 +1,10 @@
 from fastapi import APIRouter,Depends,status
-from SRC.Tasks  import controllers
-from SRC.Tasks.dtos import Taskschema
-from SRC.utils.db import get_db
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.Tasks  import controllers
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.Tasks.dtos import Taskschema
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.utils.db import get_db
 from sqlalchemy.orm import Session
-from SRC.Users.models import usermodel 
-from SRC.utils.helpers import authenticate
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.Users.models import usermodel 
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.utils.helpers import authenticate
 task_router=APIRouter(prefix="/tasks")
 @task_router.post("/create",status_code=status.HTTP_201_CREATED)
 def create(body:Taskschema,db = Depends(get_db),user:usermodel=Depends(authenticate)):

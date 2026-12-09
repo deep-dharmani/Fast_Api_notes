@@ -2,10 +2,10 @@ from logging.config import fileConfig
 
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
-from SRC.utils.settings import final_setting
-from SRC.Users.models import usermodel
-from SRC.Tasks.models import Table_model
-from SRC.utils.db import base
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.utils.settings import final_setting
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.Users.models import usermodel
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.Tasks.models import Table_model
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.utils.db import base
 from alembic import context
 
 # this is the Alembic Config object, which provides

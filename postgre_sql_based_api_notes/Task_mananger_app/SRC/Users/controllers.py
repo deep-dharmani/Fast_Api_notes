@@ -1,13 +1,13 @@
-from SRC.Users.dtos import userschema,loginschema 
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.Users.dtos import userschema,loginschema 
 from sqlalchemy.orm import Session
-from SRC.Users.models import usermodel
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.Users.models import usermodel
 from fastapi import HTTPException,Request,Header,BackgroundTasks
 from pwdlib import PasswordHash
 import jwt
 from jwt.exceptions import InvalidTokenError
-from SRC.utils.settings import final_setting
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.utils.settings import final_setting
 from datetime import datetime,timedelta
-from SRC.utils.mail import simple_send
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.utils.mail import simple_send
 password_hash=PasswordHash.recommended()
 
 def get_hash_password(password):

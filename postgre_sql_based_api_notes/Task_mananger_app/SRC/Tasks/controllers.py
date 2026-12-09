@@ -1,8 +1,8 @@
-from SRC.Tasks.dtos import Taskschema
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.Tasks.dtos import Taskschema
 from sqlalchemy.orm import Session
-from SRC.Tasks.models import Table_model
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.Tasks.models import Table_model
 from fastapi import HTTPException
-from SRC.Users.models import usermodel
+from postgre_sql_based_api_notes.Task_mananger_app.SRC.Users.models import usermodel
 def create_task(body:Taskschema,db:Session,user:usermodel):
     data=body.model_dump()
     new_task=Table_model(title=data["title"],\
