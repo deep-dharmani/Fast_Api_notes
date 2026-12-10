@@ -39,7 +39,7 @@
 
         2. *Write **`from {source_file_name}.utils.settings import final_setting`**.*
 
-        3. *Create a variable `base` and assign **`declarative_base()`** to it. Then create a variable `engine` and assign **`create_engine(url=db_connection)`** to it.*
+        3. *Create a variable `base` and assign **`declarative_base()`** to it. Then create a variable `engine` and assign **`create_engine(url=final_setting.db_connection)`** to it.*
 
         4. *Create a variable `local_session` and assign **`sessionmaker(bind=engine)`** to it.*
 
