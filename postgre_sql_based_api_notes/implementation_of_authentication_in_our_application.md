@@ -115,7 +115,7 @@
             - *Include `from fastapi HTTPException` and add `Request` separated by a comma.* 
             - *Name the function `authenticate`.* 
             - *For parameters, use `request:Request, db:Session`.* 
-            - *Inside it, for now, return only `Done`. *
+            - *Inside it, for now, return only `Done`.*
 
     3. *Now we validate whether the given token is valid and whether it has expired. For that, we perform the following steps in `controllers.py`.*  
         1. *Import `InvalidTokenError` from the `jwt` module:*  
